@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop to the slide or shared screen</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Crop to the slide or shared screen</h1>
+      <p>Drop a picture or a clip of up to a minute. Florence-2 finds the slide or shared screen and cuts away
+        everything around it. Slides become PNG pictures. A shared screen becomes a video.</p>
+    </header>
+
+    <section class="card">
+      <button type="button" id="drop" class="drop">
+        <strong>Drop a file here, or click to choose one</strong>
+        <span>PNG, JPG or WebP pictures. MP4, MOV or WebM clips, first 60 seconds.</span>
+      </button>
+      <input type="file" id="file" accept="image/*,video/*" hidden>
+
+      <div class="row">
+        <fieldset>
+          <legend>A clip becomes</legend>
+          <label><input type="radio" name="mode" value="auto" checked> Decide for me</label>
+          <label><input type="radio" name="mode" value="slide"> Slides (PNG)</label>
+          <label><input type="radio" name="mode" value="screenshare"> Shared screen (video)</label>
+        </fieldset>
+        <div class="samples">
+          <span>Or try a sample:</span>
+          <span id="samples"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="card status" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <strong id="status-name"></strong>
+        <span id="status-step"></span>
+      </div>
+    </section>
+
+    <section id="result" class="card" hidden aria-live="polite">
+      <div id="verdict" class="verdict">
+        <strong id="message"></strong>
+        <span id="reason"></span>
+      </div>
+      <ul id="notes" class="notes"></ul>
+
+      <div class="columns">
+        <figure>
+          <figcaption>What was found in <span id="source-name"></span></figcaption>
+          <div class="frame">
+            <img id="preview" alt="A frame of the file you dropped">
+            <div id="box" class="box" hidden></div>
+          </div>
+          <p id="sizes" class="small"></p>
+        </figure>
+        <div id="outputs" class="outputs"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
